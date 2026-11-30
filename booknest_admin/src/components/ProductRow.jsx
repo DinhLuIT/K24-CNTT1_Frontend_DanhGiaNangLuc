@@ -1,41 +1,36 @@
-import Button from "react-bootstrap/Button";
-import Badge from "react-bootstrap/Badge";
+import { Link } from 'react-router-dom';
+import { formatPrice, STATUS_LABELS } from '../utils/format.js';
 
-export default function ProductRow({ product }) {
-  const formatVND = (amount) => {
-    return new Intl.NumberFormat("vi-VN", {
-      style: "currency",
-      currency: "VND",
-    }).format(amount);
-  };
-
+// data-label dùng cho giao diện thẻ trên điện thoại (CSS ::before).
+export default function ProductRow({ product, categoryName, onDelete }) {
   return (
-    <tr key={product.id}>
-      <td>{product.name}</td>
-      <td>{product.sku}</td>
-      <td>{product.category}</td>
-      <td>{formatVND(product.price)}</td>
-      <td>
-        {product.stock === 0 ? (
-          <div className="text-danger">Hết sách</div>
-        ) : (
-          product.stock
-        )}
+    <tr data-testid="product-row">
+      <td data-label="Tên" className="cell-name">{product.name}</td>
+      <td data-label="SKU">{product.sku}</td>
+      <td data-label="Danh mục">{categoryName ?? product.category}</td>
+      <td data-label="Giá">{formatPrice(product.price)}</td>
+      <td data-label="Tồn kho">
+        {product.stock === 0 ? <span className="out-of-stock">Hết sách</span> : product.stock}
       </td>
-      <td>
-        {product.status === "active" ? (
-          <Badge pill bg="success">
-            Đang phát hành
-          </Badge>
-        ) : (
-          <Badge pill bg="danger">
-            Ngưng phát hành
-          </Badge>
-        )}
+      <td data-label="Trạng thái">
+        <span data-testid="product-status" className={`badge badge-${product.status}`}>
+          {STATUS_LABELS[product.status] ?? product.status}
+        </span>
       </td>
-      <td style={{ display: "flex", gap: "10px" }}>
-        <Button variant="outline-secondary">Sửa</Button>
-        <Button variant="outline-danger">Xóa</Button>
+      <td data-label="Thao tác">
+        <div className="actions">
+          <Link to={`/products/${product.id}/edit`} className="btn btn-sm" data-testid="edit-button">
+            Sửa
+          </Link>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-danger"
+            data-testid="delete-button"
+            onClick={() => onDelete?.(product)}
+          >
+            Xoá
+          </button>
+        </div>
       </td>
     </tr>
   );

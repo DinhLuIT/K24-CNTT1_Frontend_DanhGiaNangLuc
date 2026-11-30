@@ -1,25 +1,23 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+import { ToastProvider } from './context/ToastContext.jsx';
+import ProductListPage from './pages/ProductListPage.jsx';
+import ProductCreatePage from './pages/ProductCreatePage.jsx';
+import ProductEditPage from './pages/ProductEditPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
-import Header from "./components/Header";
-import Button from "react-bootstrap/Button";
-import ProductTable from "./components/ProductTable";
-import sampleProducts from "./data/sample.js";
-
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
 export default function App() {
   return (
-    <div className="container">
-      <Header />
-
-      <main>
-        <h1>Sản phẩm</h1>
-
-        <Button className="add-button" variant="danger">
-          Thêm sản phẩm
-        </Button>
-      </main>
-
-      <ProductTable products={sampleProducts} />
-    </div>
+    <ToastProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/products" replace />} />
+          <Route path="products" element={<ProductListPage />} />
+          <Route path="products/new" element={<ProductCreatePage />} />
+          <Route path="products/:id/edit" element={<ProductEditPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </ToastProvider>
   );
 }
