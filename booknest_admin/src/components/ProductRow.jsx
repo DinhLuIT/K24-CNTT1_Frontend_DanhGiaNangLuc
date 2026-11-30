@@ -2,13 +2,26 @@ import Button from "react-bootstrap/Button";
 import Badge from "react-bootstrap/Badge";
 
 export default function ProductRow({ product }) {
+  const formatVND = (amount) => {
+    return new Intl.NumberFormat("vi-VN", {
+      style: "currency",
+      currency: "VND",
+    }).format(amount);
+  };
+
   return (
     <tr key={product.id}>
       <td>{product.name}</td>
       <td>{product.sku}</td>
       <td>{product.category}</td>
-      <td>{product.price}</td>
-      <td>{product.stock}</td>
+      <td>{formatVND(product.price)}</td>
+      <td>
+        {product.stock === 0 ? (
+          <div className="text-danger">Hết sách</div>
+        ) : (
+          product.stock
+        )}
+      </td>
       <td>
         {product.status === "active" ? (
           <Badge pill bg="success">
