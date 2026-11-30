@@ -12,9 +12,15 @@ body {
 
 header {
   color: white;
-  background-color: red;
+  background-color: rgb(150, 0, 0);
   font-weight: bold;
   font-size: 20px;
   padding: 20px;
   font-family: Sans-Serif;
+}
+
+main {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
 }
